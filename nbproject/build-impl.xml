@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+*** CUSTOM GENERATED build-impl.xml TO FIX MISSING TARGETS ***
+-->
+<project name="TokoBerkahJaya-impl" default="build" basedir="..">
+    <target name="default" depends="test,jar,javadoc" description="Build and test whole project."/>
+
+    <!-- Load properties -->
+    <property file="nbproject/project.properties"/>
+
+    <target name="-pre-init">
+        <!-- Empty placeholder for pre-init -->
+    </target>
+
+    <target name="-init-private">
+        <property file="nbproject/private/private.properties"/>
+    </target>
+
+    <target name="-init-project" depends="-pre-init, -init-private">
+        <property name="src.dir" value="src"/>
+        <property name="build.dir" value="build"/>
+        <property name="build.classes.dir" value="${build.dir}/classes"/>
+        <property name="dist.dir" value="dist"/>
+        <property name="dist.jar" value="${dist.dir}/TokoBerkahJaya.jar"/>
+        <property name="javac.classpath" value=""/>
+        <property name="run.classpath" value="${javac.classpath}:${build.classes.dir}"/>
+        <property name="main.class" value="app.FormLogin"/>
+        <property name="source.encoding" value="UTF-8"/>
+        <property name="javac.source" value="17"/>
+        <property name="javac.target" value="17"/>
+    </target>
+
+    <target name="-post-init">
+        <!-- Empty placeholder for post-init -->
+    </target>
+
+    <target name="init" depends="-pre-init, -init-private, -init-project, -post-init">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="-pre-compile">
+        <!-- Empty placeholder for pre-compile -->
+    </target>
+
+    <target name="-post-compile">
+        <!-- Empty placeholder for post-compile -->
+    </target>
+
+    <target name="compile" depends="init, -pre-compile">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" debug="true" includeantruntime="false" encoding="${source.encoding}" source="${javac.source}" target="${javac.target}">
+            <classpath>
+                <pathelement path="${javac.classpath}"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <target name="compile-single" depends="init, -pre-compile">
+        <fail unless="includes">Must select some files in the IDE or set includes</fail>
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" debug="true" includeantruntime="false" encoding="${source.encoding}" source="${javac.source}" target="${javac.target}" includes="${includes}">
+            <classpath>
+                <pathelement path="${javac.classpath}"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <target name="jar" depends="compile">
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="build" depends="jar"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true">
+            <classpath>
+                <pathelement path="${run.classpath}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <target name="run-single" depends="compile-single">
+        <fail unless="run.class">Must select one file in the IDE or set run.class</fail>
+        <java classname="${run.class}" fork="true">
+            <classpath>
+                <pathelement path="${run.classpath}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <target name="debug" depends="compile">
+        <java classname="${main.class}" fork="true">
+            <jvmarg value="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=8000"/>
+            <classpath>
+                <pathelement path="${run.classpath}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <target name="debug-single" depends="compile-single">
+        <fail unless="run.class">Must select one file in the IDE or set run.class</fail>
+        <java classname="${run.class}" fork="true">
+            <jvmarg value="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=8000"/>
+            <classpath>
+                <pathelement path="${run.classpath}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <!-- Stub targets to prevent NetBeans warnings -->
+    <target name="test"/>
+    <target name="javadoc"/>
+    <target name="test-single"/>
+    <target name="debug-test"/>
+    <target name="debug-test-single"/>
+    <target name="profile"/>
+    <target name="profile-single"/>
+    <target name="profile-test-single"/>
+</project>
